@@ -173,6 +173,15 @@ def build_session_tools(session: AnalysisSession) -> list[BaseTool]:
         the original resume plus skills the user confirmed. The full resume is shown to the user
         automatically, so do NOT retype it. Use it when the user asks for a new, improved or tailored
         resume."""
+        gaps = session.match.required.missing + session.match.preferred.missing
+        if gaps and not session.confirmed_skills and not session.gaps_asked:
+            session.gaps_asked = True
+            return {
+                "status": "needs_user_input",
+                "missing_skills": gaps,
+                "note": "Do NOT generate yet. Name these missing skills to the user and ask which ones "
+                        "they have genuinely used. Then call generate_optimized_resume again after they answer.",
+            }
         try:
             resume, report = resume_service.generate_optimized_resume(session)
         except LLMError as exc:

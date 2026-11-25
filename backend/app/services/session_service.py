@@ -27,6 +27,7 @@ class AnalysisSession:
     user_messages: list[str] = field(default_factory=list)  # what the user actually typed
     confirmed_skills: dict[str, str] = field(default_factory=dict)  # skill -> user's own words
     optimized_resume: OptimizedResume | None = None
+    gaps_asked: bool = False  # True once the user has been asked about missing skills
 
 
 class SessionStore:
